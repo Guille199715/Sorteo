@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sorteo Mesa de Luz</title>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="vignette"></div>
+
+  <main class="app">
+    <header class="top">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">🎟️</div>
+        <div class="titles">
+          <h1 id="raffleTitleText">Sorteo Mesa de Luz</h1>
+          <p class="subtitle">Solo salen los números en verde (vendidos)</p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="btnDraw" class="btn primary">
+          <span class="btn-dot" aria-hidden="true"></span>
+          Sortear
+        </button>
+
+        <button id="btnImage" class="btn subtle" title="Generar imagen para estado">
+          Imagen
+        </button>
+
+        <button id="btnReset" class="btn ghost" title="Reiniciar todo">
+          Reiniciar
+        </button>
+      </div>
+    </header>
+
+    <section class="content">
+      <div class="card hero">
+        <div class="hero-left">
+          <p class="label">Ganador</p>
+          <div class="winner" id="winner" aria-live="polite">—</div>
+          <p class="hint" id="hint">
+            Marcá números como <b>vendidos</b> (verdes) para poder sortear.
+          </p>
+
+          <div class="meta">
+            <div class="pill">
+              <span class="dot ok" aria-hidden="true"></span>
+              <span>Vendidos (verdes):</span>
+              <b id="soldCount">0</b>
+            </div>
+
+            <div class="pill">
+              <span class="dot gold" aria-hidden="true"></span>
+              <span>Ganadores:</span>
+              <b id="winnerCount">0</b>
+            </div>
+
+            <div class="pill">
+              <span class="dot info" aria-hidden="true"></span>
+              <span>Elegibles ahora:</span>
+              <b id="eligibleCount">0</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right" aria-hidden="true">
+          <div class="roulette">
+            <div class="ring"></div>
+            <div class="shine"></div>
+            <div class="tick"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="layout">
+        <div class="card gridCard">
+          <div class="gridHead">
+            <div class="gridLeft">
+              <h2>Números</h2>
+
+              <!-- PRECIO (VALOR DEL NÚMERO) AL LADO -->
+              <div class="priceBadge" title="Valor del número">
+                <span class="priceLabel">VALOR</span>
+                <span class="pricePrefix">$</span>
+                <input id="price" class="priceInput" type="number" min="0" step="1" placeholder="1000" />
+              </div>
+            </div>
+
+            <div class="gridTools">
+              <input id="search" class="input" placeholder="Buscar número…" inputmode="numeric" />
+              <button id="btnClearWinners" class="btn subtle" title="Quitar solo ganadores (deja vendidos)">
+                Quitar ganadores
+              </button>
+            </div>
+          </div>
+
+          <div id="numbers" class="numbers" role="list" aria-label="Lista de números"></div>
+
+          <p class="small">
+            Gris = no vendido • Verde = vendido (puede salir) • Dorado = ya ganó (no vuelve a salir)
+          </p>
+        </div>
+
+        <aside class="panel" id="panel" aria-label="Panel de número">
+          <div class="panelHead">
+            <div class="panelTitle">
+              <p class="panelLabel">Número seleccionado</p>
+              <div class="panelNum" id="panelNum">—</div>
+            </div>
+
+            <button id="btnClosePanel" class="btn subtle closeBtn" title="Cerrar" aria-label="Cerrar panel">
+              ✕
+            </button>
+          </div>
+
+          <div class="panelBody">
+            <div class="row">
+              <span class="rowLabel">Estado</span>
+              <div class="segmented" role="group" aria-label="Vendido">
+                <button id="btnNotSold" class="segBtn" type="button">No vendido</button>
+                <button id="btnSold" class="segBtn" type="button">Vendido</button>
+              </div>
+            </div>
+
+            <div class="row">
+              <label class="rowLabel" for="buyer">Compró</label>
+              <input id="buyer" class="buyerInput" type="text" placeholder="Nombre y apellido…" />
+            </div>
+
+            <div class="row">
+              <span class="rowLabel">Info</span>
+              <div class="infoBox" id="infoBox">Seleccioná un número del tablero.</div>
+            </div>
+
+            <div class="panelActions">
+              <button id="btnMarkWinner" class="btn goldBtn" title="Marcar como ganador" type="button">
+                Marcar como ganador
+              </button>
+              <button id="btnUnwin" class="btn ghost" title="Deshacer ganador" type="button">
+                Deshacer ganador
+              </button>
+            </div>
+
+            <div class="panelFooter">
+              <button id="btnCopySold" class="btn subtle" title="Copiar lista de vendidos" type="button">
+                Copiar vendidos
+              </button>
+              <button id="btnExport" class="btn subtle" title="Descargar CSV" type="button">
+                CSV
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="bottom">
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
